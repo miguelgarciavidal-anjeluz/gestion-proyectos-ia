@@ -12,7 +12,7 @@ flowchart LR
   D --> F[AWS: ECR → PR a release.yaml → reconciliador → App Runner]
 ```
 
-## Ejecutar en MacBook M4 (macOS, Apple Silicon)
+## Ejecutar.
 
 ```bash
 brew install python@3.13          # una vez (y Docker Desktop si quieres contenedor)
@@ -25,7 +25,7 @@ make simulate                     # en otra terminal: tus 31 casos de simuladorM
 make deploy-local                 # (Docker) imagen + GitOps sobre un contenedor en http://127.0.0.1:8001
 make evidence                     # regenera evidence/ (incluye lo que aquí no pude ejecutar)
 ```
-Notas M4: la imagen se construye nativa `arm64`; para AWS App Runner (x86_64) usa `make docker-build-amd64`
+Notas: la imagen se construye nativa Apple M4 `arm64`; para AWS App Runner (x86_64) usa `make docker-build-amd64`
 (en CI ya se construye `linux/amd64`). Los scripts usan sólo `sh`/Python y `make` 3.81 (el de Xcode CLT).
 
 ## Dónde está cada requisito
