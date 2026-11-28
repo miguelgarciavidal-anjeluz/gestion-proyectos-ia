@@ -12,7 +12,7 @@ flowchart LR
   D --> F[AWS: ECR → PR a release.yaml → reconciliador → App Runner]
 ```
 
-## Ejecutar.
+## Ejecutar
 
 ```bash
 brew install python@3.13          # una vez (y Docker Desktop si quieres contenedor)
