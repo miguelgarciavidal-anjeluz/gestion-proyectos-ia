@@ -1,0 +1,13 @@
+environment: local
+service_name: pld-fraud-detector-local
+image:
+  repository: pld-fraud-detector
+  tag: 3.2-666b165
+model:
+  version: '3.2'
+runtime:
+  cpu: 1024
+  memory: 2048
+  port: 8000
+  health_check_path: /health
+  host_port: 8001

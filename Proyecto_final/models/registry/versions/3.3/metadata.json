@@ -1,0 +1,82 @@
+{
+  "created_at": "2026-11-28T05:00:04+00:00",
+  "data_sha256": "8e68297b7dfa86290f38d84774e1ffc0a69d383afdb952ca4fb5bde8bb8df5bc",
+  "features": [
+    "INIT_BALANCE",
+    "TX_AMOUNT",
+    "CLIENT_INCOMES",
+    "HIST_AMOUNT",
+    "INCORPORATION"
+  ],
+  "gate": {
+    "checks": [
+      {
+        "metric": "precision",
+        "ok": true,
+        "rule": ">= 0.89",
+        "value": 0.9622
+      },
+      {
+        "metric": "recall",
+        "ok": true,
+        "rule": ">= 0.85",
+        "value": 0.9195
+      },
+      {
+        "metric": "f1",
+        "ok": true,
+        "rule": ">= 0.9",
+        "value": 0.9404
+      },
+      {
+        "metric": "fpr",
+        "ok": true,
+        "rule": "<= 0.02",
+        "value": 0.0073
+      },
+      {
+        "metric": "alert_rate",
+        "ok": true,
+        "rule": "<= 0.35",
+        "value": 0.1607
+      }
+    ],
+    "passed": true
+  },
+  "git_sha": "666b165",
+  "libs": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "python": "3.14.7",
+    "scikit-learn": "1.9.1"
+  },
+  "metrics": {
+    "Accuracy": 0.9803921568627451,
+    "CV_ROC_AUC_MEAN": 0.9755443231533952,
+    "CV_ROC_AUC_STD": 0.002898989873927722,
+    "F1": 0.9403697078115683,
+    "FNR": 0.080466472303207,
+    "FPR": 0.007307012374779022,
+    "Model": "RandomForest",
+    "Precision": 0.9621720561317877,
+    "ROC_AUC": 0.9743701713364864,
+    "Recall": 0.919533527696793,
+    "Specificity": 0.992692987625221,
+    "alert_rate": 0.1606862745098039,
+    "fn": 138,
+    "fp": 62,
+    "intervalo_confianza": "(0.9135, 0.9314)",
+    "margin_error": 0.008921965441789012,
+    "n": 10200,
+    "standard_deviation": 0.00718549096591014,
+    "threshold": 0.5,
+    "threshold_fallback": false,
+    "tn": 8423,
+    "tp": 1577
+  },
+  "model_sha256": "5566b350b28f2aa678df02c3dcbe8d0d2333fd7aebe522908a0e5b44de1a8e10",
+  "params_sha256": "fc72a4e41cf973f3eac8315eecb4f42fdb6e79200bae6da37154595ec2336eb5",
+  "status": "approved",
+  "threshold": 0.5,
+  "version": "3.3"
+}

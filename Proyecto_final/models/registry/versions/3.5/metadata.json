@@ -1,0 +1,82 @@
+{
+  "created_at": "2026-11-28T05:08:29+00:00",
+  "data_sha256": "4c86a47ea2639dfa7c9276135d0deeef79bc697c777aa96fd5a664770a5235d0",
+  "features": [
+    "INIT_BALANCE",
+    "TX_AMOUNT",
+    "CLIENT_INCOMES",
+    "HIST_AMOUNT",
+    "INCORPORATION"
+  ],
+  "gate": {
+    "checks": [
+      {
+        "metric": "precision",
+        "ok": true,
+        "rule": ">= 0.89",
+        "value": 0.9854
+      },
+      {
+        "metric": "recall",
+        "ok": true,
+        "rule": ">= 0.85",
+        "value": 0.979
+      },
+      {
+        "metric": "f1",
+        "ok": true,
+        "rule": ">= 0.9",
+        "value": 0.9822
+      },
+      {
+        "metric": "fpr",
+        "ok": true,
+        "rule": "<= 0.02",
+        "value": 0.0038
+      },
+      {
+        "metric": "alert_rate",
+        "ok": true,
+        "rule": "<= 0.35",
+        "value": 0.2085
+      }
+    ],
+    "passed": true
+  },
+  "git_sha": "666b165",
+  "libs": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "python": "3.14.7",
+    "scikit-learn": "1.9.1"
+  },
+  "metrics": {
+    "Accuracy": 0.9925406322081033,
+    "CV_ROC_AUC_MEAN": 0.9996364970739814,
+    "CV_ROC_AUC_STD": 5.663448568523073e-05,
+    "F1": 0.982170696448312,
+    "FNR": 0.021048170645571407,
+    "FPR": 0.0038498484075285924,
+    "Model": "RandomForest",
+    "Precision": 0.9854108011261837,
+    "ROC_AUC": 0.9996304107279702,
+    "Recall": 0.9789518293544286,
+    "Specificity": 0.9961501515924714,
+    "alert_rate": 0.20850059591928702,
+    "fn": 745,
+    "fp": 513,
+    "intervalo_confianza": "(0.8948, 0.8999)",
+    "margin_error": 0.0025548018278514504,
+    "n": 168647,
+    "standard_deviation": 0.0020575629409786533,
+    "threshold": 0.44,
+    "threshold_fallback": false,
+    "tn": 132739,
+    "tp": 34650
+  },
+  "model_sha256": "bcadc7f8c676df9c1d723f40e7f3cab7812135c61984334c32bf1b769e8ddf7f",
+  "params_sha256": "fc72a4e41cf973f3eac8315eecb4f42fdb6e79200bae6da37154595ec2336eb5",
+  "status": "approved",
+  "threshold": 0.44,
+  "version": "3.5"
+}

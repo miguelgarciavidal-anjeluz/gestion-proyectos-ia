@@ -1,0 +1,7 @@
+# Dependencias de SERVICIO (imagen Docker). Mismas versiones que tu requirements.txt original.
+numpy==2.5.3
+scikit-learn==1.9.1
+pandas==3.0.6
+fastapi==0.143.0
+uvicorn==0.54.0
+joblib>=1.4

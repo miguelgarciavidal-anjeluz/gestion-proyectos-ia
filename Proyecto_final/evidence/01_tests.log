@@ -1,0 +1,71 @@
+################ 01 PRUEBAS AUTOMATIZADAS (código, datos, modelo, registro, servicio, contrato de 31 casos, GitOps)
+No se encontró mejor valor para el modelo RandomForest, se deja threshold con valor 0.5
+Model: RandomForest Threshold: 0.5, Best f1 score: 0, Best Precision: 0
+No se encontró mejor valor para el modelo RandomForest, se deja threshold con valor 0.5
+Model: RandomForest Threshold: 0.5, Best f1 score: 0, Best Precision: 0
+No se encontró mejor valor para el modelo t, se deja threshold con valor 0.5
+No se encontró mejor valor para el modelo RandomForest, se deja threshold con valor 0.5
+Model: RandomForest Threshold: 0.5, Best f1 score: 0, Best Precision: 0
+No se encontró mejor valor para el modelo RandomForest, se deja threshold con valor 0.5
+Model: RandomForest Threshold: 0.5, Best f1 score: 0, Best Precision: 0
+No se encontró mejor valor para el modelo RandomForest, se deja threshold con valor 0.5
+Model: RandomForest Threshold: 0.5, Best f1 score: 0, Best Precision: 0
+/Users/miguelgarciavidal/Documents/workspace/gestion/Proyecto_final/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+  from starlette.testclient import TestClient as TestClient  # noqa
+test_duplicates_fail (test_data.DataTests.test_duplicates_fail) ... ok
+test_extra_column_is_only_a_warning (test_data.DataTests.test_extra_column_is_only_a_warning) ... ok
+test_fraud_rate_out_of_range_fails (test_data.DataTests.test_fraud_rate_out_of_range_fails) ... ok
+test_generator_is_deterministic (test_data.DataTests.test_generator_is_deterministic) ... ok
+test_missing_column_fails (test_data.DataTests.test_missing_column_fails) ... ok
+test_negative_amount_fails (test_data.DataTests.test_negative_amount_fails) ... ok
+test_non_binary_label_fails (test_data.DataTests.test_non_binary_label_fails) ... ok
+test_non_numeric_feature_fails (test_data.DataTests.test_non_numeric_feature_fails) ... ok
+test_nulls_fail (test_data.DataTests.test_nulls_fail) ... ok
+test_schema_matches_original_training_columns (test_data.DataTests.test_schema_matches_original_training_columns) ... ok
+test_too_few_rows_fails (test_data.DataTests.test_too_few_rows_fails) ... ok
+test_valid_dataset_passes (test_data.DataTests.test_valid_dataset_passes) ... ok
+test_create_converge_and_heal (test_gitops.DockerBackendTests.test_create_converge_and_heal) ... ok
+test_apply_then_idempotent (test_gitops.GitOpsTests.test_apply_then_idempotent) ... ok
+test_bump_changes_desired_state (test_gitops.GitOpsTests.test_bump_changes_desired_state) ... ok
+test_dry_run_detects_missing_service_without_changing_it (test_gitops.GitOpsTests.test_dry_run_detects_missing_service_without_changing_it) ... ok
+test_manual_change_is_detected_and_healed (test_gitops.GitOpsTests.test_manual_change_is_detected_and_healed) ... ok
+test_bundle_carries_threshold_and_schema (test_model.ModelTests.test_bundle_carries_threshold_and_schema) ... ok
+test_confidence_interval_reported (test_model.ModelTests.test_confidence_interval_reported) ... ok
+test_gate_passes_and_fails (test_model.ModelTests.test_gate_passes_and_fails) ... ok
+test_metrics_are_sane (test_model.ModelTests.test_metrics_are_sane) ... ok
+test_three_way_split_is_disjoint_and_complete (test_model.ModelTests.test_three_way_split_is_disjoint_and_complete) ... ok
+test_training_is_reproducible (test_model.ModelTests.test_training_is_reproducible) ... ok
+test_falls_back_to_0_5_when_minimums_unreachable (test_model.ThresholdTests.test_falls_back_to_0_5_when_minimums_unreachable) ... ok
+test_finds_threshold_when_classes_separate (test_model.ThresholdTests.test_finds_threshold_when_classes_separate) ... ok
+test_export_copies_model_and_metadata (test_registry.RegistryTests.test_export_copies_model_and_metadata) ... ok
+test_metadata_is_traceable (test_registry.RegistryTests.test_metadata_is_traceable) ... ok
+test_production_requires_staging_first (test_registry.RegistryTests.test_production_requires_staging_first) ... ok
+test_rejected_model_cannot_be_promoted (test_registry.RegistryTests.test_rejected_model_cannot_be_promoted) ... ok
+test_tampering_is_detected (test_registry.RegistryTests.test_tampering_is_detected) ... ok
+test_versions_increment (test_registry.RegistryTests.test_versions_increment) ... ok
+test_home_and_health (test_service.ApiContractTests.test_home_and_health) ... ok
+test_masivo_contract_over_http (test_service.ApiContractTests.test_masivo_contract_over_http) ... entrada rechazada: tx_amount debe ser > 0
+entrada rechazada: historical_amount debe ser > 0
+entrada rechazada: incorparation_days debe ser > 0
+entrada rechazada: initial_balance negativo
+entrada rechazada: tx_amount negativo
+entrada rechazada: historical_amount negativo
+entrada rechazada: client_income negativo
+entrada rechazada: incorparation_days negativo
+entrada rechazada: tx_amount debe ser > 0
+ok
+test_predict_returns_bool (test_service.ApiContractTests.test_predict_returns_bool) ... ok
+test_api_names_map_to_model_columns (test_service.ServiceTests.test_api_names_map_to_model_columns) ... ok
+test_masivo_contract_31_cases (test_service.ServiceTests.test_masivo_contract_31_cases)
+Cada caso de simuladorMasivo.py: ok -> bool | none -> None | type_error -> TypeError. ... ok
+test_missing_or_extra_fields_rejected (test_service.ServiceTests.test_missing_or_extra_fields_rejected) ... ok
+test_original_business_rules (test_service.ServiceTests.test_original_business_rules) ... ok
+test_predict_returns_bool (test_service.ServiceTests.test_predict_returns_bool) ... ok
+test_threshold_is_applied_not_0_5 (test_service.ServiceTests.test_threshold_is_applied_not_0_5)
+Regresión: el service.py original usaba model.predict (0.5) e ignoraba el umbral entrenado. ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 2.498s
+
+OK
+exit=0

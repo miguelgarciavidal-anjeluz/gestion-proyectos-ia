@@ -1,0 +1,110 @@
+name: CI-CD (MLOps)
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  AWS_REGION: us-east-1
+  ECR_REPOSITORY: pld-fraud-detector
+
+jobs:
+  lint-and-test:            # CI: calidad de código + pruebas de código, datos y modelo
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: "requirements*.txt"}
+      - run: pip install -r requirements-dev.txt
+      - run: ruff check src tests tools scripts
+      - run: pytest -v --junitxml=reports/junit.xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: test-report, path: reports/junit.xml}
+
+  train-and-validate:       # CT: datos -> validación -> entrenamiento -> gate -> registro (falla en rojo si el gate rechaza)
+    needs: lint-and-test
+    runs-on: ubuntu-latest
+    outputs:
+      model_version: ${{ steps.meta.outputs.model_version }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13", cache: pip, cache-dependency-path: "requirements*.txt"}
+      - run: pip install -r requirements-dev.txt
+      - uses: aws-actions/configure-aws-credentials@v4          # sólo si el dataset real está en S3
+        if: vars.DATASET_S3_URI != ''
+        with: {role-to-assume: "${{ secrets.AWS_ROLE_ARN }}", aws-region: us-east-1}
+      - name: Dataset real desde S3 (variable DATASET_S3_URI); si no existe se usa el SINTÉTICO
+        run: |
+          mkdir -p data/raw reports
+          if [ -n "${{ vars.DATASET_S3_URI }}" ]; then aws s3 cp "${{ vars.DATASET_S3_URI }}" data/raw/resultados.csv; fi
+      - run: |
+          if [ -f data/raw/resultados.csv ]; then F=""; else F="--synthetic"; fi
+          python -m pld.pipeline $F --stage staging | tee reports/pipeline.log
+        env: {PYTHONPATH: src}
+      - id: meta
+        run: echo "model_version=$(python -c "import json;print(json.load(open('reports/pipeline_report.json'))['version'])")" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: model-and-reports
+          path: |
+            models/registry/
+            models/current/
+            reports/
+            data/data.manifest.json
+
+  build-image:              # empaqueta el MISMO .pkl validado, prueba el contenedor y escanea vulnerabilidades
+    needs: train-and-validate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: model-and-reports}
+      - run: docker build --platform linux/amd64 -t pld:ci .   # App Runner ejecuta x86_64
+      - name: Smoke test del contenedor
+        run: |
+          docker run -d --name pld -p 8000:8000 pld:ci
+          python scripts/smoke_test.py http://localhost:8000 --expect-version "${{ needs.train-and-validate.outputs.model_version }}"
+      - uses: aquasecurity/trivy-action@0.28.0
+        with: {image-ref: "pld:ci", severity: "CRITICAL", exit-code: "1", ignore-unfixed: true}
+      - run: docker save pld:ci | gzip > image.tar.gz
+      - uses: actions/upload-artifact@v4
+        with: {name: docker-image, path: image.tar.gz}
+
+  publish-and-propose-deploy:   # CD (GitOps, parte 1): publicar imagen inmutable y PROPONER el despliegue por PR
+    if: github.ref == 'refs/heads/main'
+    needs: [train-and-validate, build-image]
+    runs-on: ubuntu-latest
+    permissions: {id-token: write, contents: write, pull-requests: write}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: {name: docker-image}
+      - uses: aws-actions/configure-aws-credentials@v4     # OIDC: sin llaves de larga duración
+        with:
+          role-to-assume: ${{ secrets.AWS_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: ecr
+        uses: aws-actions/amazon-ecr-login@v2
+      - name: Push (tag = versión del modelo + SHA de Git)
+        run: |
+          TAG="${{ needs.train-and-validate.outputs.model_version }}-${GITHUB_SHA::7}"
+          gunzip -c image.tar.gz | docker load
+          docker tag pld:ci "${{ steps.ecr.outputs.registry }}/${ECR_REPOSITORY}:${TAG}"
+          docker push "${{ steps.ecr.outputs.registry }}/${ECR_REPOSITORY}:${TAG}"
+          echo "TAG=${TAG}" >> "$GITHUB_ENV"
+      - run: pip install pyyaml
+      - run: PYTHONPATH=src python -m pld.gitops bump --release deploy/environments/staging/release.yaml --tag "$TAG" --model-version "${{ needs.train-and-validate.outputs.model_version }}"
+      - uses: peter-evans/create-pull-request@v6
+        with:
+          branch: deploy/staging-${{ env.TAG }}
+          title: "deploy(staging): modelo ${{ needs.train-and-validate.outputs.model_version }} (${{ env.TAG }})"
+          commit-message: "deploy(staging): ${{ env.TAG }}"
+          body: "Estado deseado de staging actualizado automáticamente. Al hacer merge, el reconciliador despliega."

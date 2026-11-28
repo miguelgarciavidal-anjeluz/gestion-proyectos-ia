@@ -1,0 +1,17 @@
+################ 02 PIPELINE EXITOSO (datos -> validación -> entrenamiento -> gate -> registro -> promoción)
+[03:52:36] [data    ] 51000 filas | validación OK | {'n_rows': 51000, 'max_null_fraction': 0.0, 'fraud_rate': 0.1681, 'duplicate_fraction': 0.0}
+[03:52:36] [data    ] manifiesto escrito (.sim/ci/manifest.json) sha256=8e68297b7dfa…
+Model: RandomForest Threshold: 0.5, Best f1 score: 0.9374018398025578, Best Precision: 0.962229387379088
+[03:52:47] [train   ] RF n_estimators=300 train=27200 validación=13600 test=10200 umbral=0.5 (10s)
+[03:52:47] [train   ] test: Precision=0.9622 Recall=0.9195 F1=0.9404 FPR=0.0073 FNR=0.0805 ROC_AUC=0.9744 alert_rate=0.1607
+[03:52:47] [train   ] CV(5) ROC_AUC=0.9755±0.0029 | IC95% recall=(0.9135, 0.9314)
+[03:52:47] [gate    ] PASS precision=0.9622 (regla >= 0.89)
+[03:52:47] [gate    ] PASS recall=0.9195 (regla >= 0.85)
+[03:52:47] [gate    ] PASS f1=0.9404 (regla >= 0.9)
+[03:52:47] [gate    ] PASS fpr=0.0073 (regla <= 0.02)
+[03:52:47] [gate    ] PASS alert_rate=0.1607 (regla <= 0.35)
+[03:52:47] [gate    ] informativo (no bloquea): FNR 0.0805 vs meta 0.01
+[03:52:47] [registry] modelo registrado v3.1 status=approved sha256=5566b350b28f…
+[03:52:47] [promote ] v3.1 promovido a 'staging' y exportado a .sim/ci/current/model.pkl
+[03:52:47] [done    ] pipeline OK en 10.3s
+exit=0

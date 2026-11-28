@@ -1,0 +1,17 @@
+################ 04 FALLO DEL GATE (precisión mínima 0.999) -> modelo 'rejected', sin promover, exit 20 esperado
+[03:52:50] [data    ] 51000 filas | validación OK | {'n_rows': 51000, 'max_null_fraction': 0.0, 'fraud_rate': 0.1681, 'duplicate_fraction': 0.0}
+[03:52:50] [data    ] manifiesto escrito (.sim/gate/m.json) sha256=8e68297b7dfa…
+Model: RandomForest Threshold: 0.46, Best f1 score: 0.9339875111507583, Best Precision: 0.9526842584167425
+[03:52:52] [train   ] RF n_estimators=40 train=27200 validación=13600 test=10200 umbral=0.46 (2s)
+[03:52:52] [train   ] test: Precision=0.9554 Recall=0.9248 F1=0.9399 FPR=0.0087 FNR=0.0752 ROC_AUC=0.9731 alert_rate=0.1627
+[03:52:52] [train   ] CV(5) ROC_AUC=0.9753±0.0032 | IC95% recall=(0.9127, 0.9268)
+[03:52:52] [gate    ] FAIL precision=0.9554 (regla >= 0.999)
+[03:52:52] [gate    ] PASS recall=0.9248 (regla >= 0.85)
+[03:52:52] [gate    ] PASS f1=0.9399 (regla >= 0.9)
+[03:52:52] [gate    ] PASS fpr=0.0087 (regla <= 0.02)
+[03:52:52] [gate    ] PASS alert_rate=0.1627 (regla <= 0.35)
+[03:52:52] [gate    ] informativo (no bloquea): FNR 0.0752 vs meta 0.01
+[03:52:52] [registry] modelo registrado v3.1 status=rejected sha256=4ec86f939160…
+[03:52:52] [promote ] GATE RECHAZADO: no se promueve ni se exporta. Pipeline en rojo.
+exit=20
+models/current creado: NO (esperado NO)

@@ -1,0 +1,13 @@
+# ESTADO DESEADO de staging (GitOps). Cambiar este archivo = desplegar. Nadie despliega a mano.
+environment: staging
+service_name: pld-fraud-detector-staging
+image:
+  repository: 111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector
+  tag: "bootstrap"
+model:
+  version: "0.0"
+runtime:
+  cpu: 1024
+  memory: 2048
+  port: 8000
+  health_check_path: /health

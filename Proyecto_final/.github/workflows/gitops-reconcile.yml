@@ -1,0 +1,44 @@
+name: GitOps reconcile
+
+on:
+  push:
+    branches: [main]
+    paths: ["deploy/environments/**"]     # merge de un PR de despliegue => reconcilia
+  schedule:
+    - cron: "*/30 * * * *"                # detección y corrección de drift cada 30 min
+  workflow_dispatch:
+
+permissions: {id-token: write, contents: read}
+
+jobs:
+  staging:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml boto3
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: {role-to-assume: "${{ secrets.AWS_ROLE_ARN }}", aws-region: us-east-1}
+      - run: >
+          PYTHONPATH=src python -m pld.gitops reconcile --backend apprunner
+          --release deploy/environments/staging/release.yaml --role-arn "${{ secrets.APPRUNNER_ECR_ACCESS_ROLE_ARN }}"
+      - name: Smoke test
+        run: |
+          python scripts/smoke_test.py "https://${{ vars.STAGING_URL }}" \
+            --expect-version "$(python -c "import yaml;print(yaml.safe_load(open('deploy/environments/staging/release.yaml'))['model']['version'])")"
+
+  production:
+    needs: staging
+    runs-on: ubuntu-latest
+    environment: production                # aprobación manual (revisor de Riesgos) antes de aplicar
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.13"}
+      - run: pip install pyyaml boto3
+      - uses: aws-actions/configure-aws-credentials@v4
+        with: {role-to-assume: "${{ secrets.AWS_ROLE_ARN }}", aws-region: us-east-1}
+      - run: >
+          PYTHONPATH=src python -m pld.gitops reconcile --backend apprunner
+          --release deploy/environments/production/release.yaml --role-arn "${{ secrets.APPRUNNER_ECR_ACCESS_ROLE_ARN }}"

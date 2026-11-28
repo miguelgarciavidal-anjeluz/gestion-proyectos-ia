@@ -1,0 +1,82 @@
+{
+  "created_at": "2026-11-27T03:52:52+00:00",
+  "data_sha256": "8e68297b7dfa86290f38d84774e1ffc0a69d383afdb952ca4fb5bde8bb8df5bc",
+  "features": [
+    "INIT_BALANCE",
+    "TX_AMOUNT",
+    "CLIENT_INCOMES",
+    "HIST_AMOUNT",
+    "INCORPORATION"
+  ],
+  "gate": {
+    "checks": [
+      {
+        "metric": "precision",
+        "ok": false,
+        "rule": ">= 0.999",
+        "value": 0.9554
+      },
+      {
+        "metric": "recall",
+        "ok": true,
+        "rule": ">= 0.85",
+        "value": 0.9248
+      },
+      {
+        "metric": "f1",
+        "ok": true,
+        "rule": ">= 0.9",
+        "value": 0.9399
+      },
+      {
+        "metric": "fpr",
+        "ok": true,
+        "rule": "<= 0.02",
+        "value": 0.0087
+      },
+      {
+        "metric": "alert_rate",
+        "ok": true,
+        "rule": "<= 0.35",
+        "value": 0.1627
+      }
+    ],
+    "passed": false
+  },
+  "git_sha": "666b165",
+  "libs": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "python": "3.14.7",
+    "scikit-learn": "1.9.1"
+  },
+  "metrics": {
+    "Accuracy": 0.9800980392156863,
+    "CV_ROC_AUC_MEAN": 0.975326993767047,
+    "CV_ROC_AUC_STD": 0.0031725282221317114,
+    "F1": 0.9398518518518518,
+    "FNR": 0.07521865889212828,
+    "FPR": 0.00872127283441367,
+    "Model": "RandomForest",
+    "Precision": 0.9554216867469879,
+    "ROC_AUC": 0.9730753121182811,
+    "Recall": 0.9247813411078717,
+    "Specificity": 0.9912787271655863,
+    "alert_rate": 0.1627450980392157,
+    "fn": 129,
+    "fp": 74,
+    "intervalo_confianza": "(0.9127, 0.9268)",
+    "margin_error": 0.00702662043111223,
+    "n": 10200,
+    "standard_deviation": 0.005659035327815893,
+    "threshold": 0.46,
+    "threshold_fallback": false,
+    "tn": 8411,
+    "tp": 1586
+  },
+  "model_sha256": "4ec86f9391606cfd829855279783679be90d5a0be60ce49931cda814a2c25a6f",
+  "params_sha256": "ccbc4360a31ce2de4e8263b73af108fa946c836a13c97dfb53d377182235beaf",
+  "status": "rejected",
+  "threshold": 0.46,
+  "version": "3.1"
+}

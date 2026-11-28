@@ -1,0 +1,86 @@
+{
+  "elapsed_s": 1.9,
+  "result": "gate_rejected",
+  "stages": {
+    "data_validation": {
+      "errors": [],
+      "ok": true,
+      "stats": {
+        "duplicate_fraction": 0.0,
+        "fraud_rate": 0.1681,
+        "max_null_fraction": 0.0,
+        "n_rows": 51000
+      },
+      "warnings": []
+    },
+    "quality_gate": {
+      "checks": [
+        {
+          "metric": "precision",
+          "ok": false,
+          "rule": ">= 0.999",
+          "value": 0.9554
+        },
+        {
+          "metric": "recall",
+          "ok": true,
+          "rule": ">= 0.85",
+          "value": 0.9248
+        },
+        {
+          "metric": "f1",
+          "ok": true,
+          "rule": ">= 0.9",
+          "value": 0.9399
+        },
+        {
+          "metric": "fpr",
+          "ok": true,
+          "rule": "<= 0.02",
+          "value": 0.0087
+        },
+        {
+          "metric": "alert_rate",
+          "ok": true,
+          "rule": "<= 0.35",
+          "value": 0.1627
+        }
+      ],
+      "passed": false
+    },
+    "training": {
+      "test": {
+        "Accuracy": 0.9800980392156863,
+        "CV_ROC_AUC_MEAN": 0.975326993767047,
+        "CV_ROC_AUC_STD": 0.0031725282221317114,
+        "F1": 0.9398518518518518,
+        "FNR": 0.07521865889212828,
+        "FPR": 0.00872127283441367,
+        "Model": "RandomForest",
+        "Precision": 0.9554216867469879,
+        "ROC_AUC": 0.9730753121182811,
+        "Recall": 0.9247813411078717,
+        "Specificity": 0.9912787271655863,
+        "alert_rate": 0.1627450980392157,
+        "fn": 129,
+        "fp": 74,
+        "intervalo_confianza": "(0.9127, 0.9268)",
+        "margin_error": 0.00702662043111223,
+        "n": 10200,
+        "standard_deviation": 0.005659035327815893,
+        "threshold": 0.46,
+        "threshold_fallback": false,
+        "tn": 8411,
+        "tp": 1586
+      },
+      "threshold": 0.46,
+      "validation": {
+        "best_f1": 0.9339875111507583,
+        "best_precision": 0.9526842584167425,
+        "n": 13600
+      }
+    }
+  },
+  "started_at": "2026-11-27T03:52:50+00:00",
+  "version": "3.1"
+}

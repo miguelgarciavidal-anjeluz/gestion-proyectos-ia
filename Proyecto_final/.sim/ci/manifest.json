@@ -1,0 +1,15 @@
+{
+  "file": "data/raw/resultados.csv",
+  "sha256": "8e68297b7dfa86290f38d84774e1ffc0a69d383afdb952ca4fb5bde8bb8df5bc",
+  "validation": {
+    "errors": [],
+    "ok": true,
+    "stats": {
+      "duplicate_fraction": 0.0,
+      "fraud_rate": 0.1681,
+      "max_null_fraction": 0.0,
+      "n_rows": 51000
+    },
+    "warnings": []
+  }
+}

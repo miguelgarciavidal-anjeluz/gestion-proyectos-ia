@@ -1,0 +1,10 @@
+{
+  "pld-fraud-detector-staging": {
+    "cpu": 1024,
+    "health_check_path": "/health",
+    "image": "111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:bootstrap",
+    "memory": 2048,
+    "model_version": "0.0",
+    "port": 8000
+  }
+}

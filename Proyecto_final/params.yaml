@@ -1,0 +1,61 @@
+# Única fuente de verdad de hiperparámetros, reglas de datos y umbrales del quality gate.
+seed: 42
+
+model:
+  name: RandomForest
+  version_major: 3            # "Random Forest v3" de la documentación técnica
+  n_estimators: 300           # valor de randomForestModelAML.py
+  max_depth: 15
+  min_samples_leaf: 5
+  n_jobs: -1                  # usa todos los núcleos (M4: 10). No cambia resultados: random_state fijo
+
+data:
+  path: data/raw/resultados.csv       # tu dataset real (antes ../data/archive/resultados.csv)
+  manifest: data/data.manifest.json
+  target: IS_FRAUD
+  features:                           # nombres de columna del entrenamiento original
+    - INIT_BALANCE
+    - TX_AMOUNT
+    - CLIENT_INCOMES
+    - HIST_AMOUNT
+    - INCORPORATION
+  api_fields:                         # parámetros de la API (service.py) -> columna del modelo
+    initial_balance: INIT_BALANCE
+    tx_amount: TX_AMOUNT
+    client_income: CLIENT_INCOMES
+    historical_amount: HIST_AMOUNT
+    incorparation_days: INCORPORATION
+  synthetic_rows: 51000               # sólo para el generador sintético (--synthetic)
+  validation:
+    min_rows: 40000
+    max_null_fraction: 0.0
+    min_value: 0.0
+    fraud_rate_range: [0.001, 0.5]
+    max_duplicate_fraction: 0.05
+
+training:
+  test_size: 0.20
+  validation_size: 0.3333333          # fracción del train usada para elegir umbral (test_size=1/3 original)
+  stratify_validation: true           # el original no estratificaba este split
+  cv_folds: 5
+  threshold_search:                   # misma regla que ModelEvaluator.find_best_threshold
+    start: 0.10
+    stop: 0.95
+    step: 0.01
+    min_f1: 0.90
+    min_precision: 0.89
+    fallback: 0.5
+
+# Quality gate bloqueante (sobre el set de TEST). Propuesta a validar con Riesgos antes del piloto.
+gate:
+  min_precision: 0.89
+  min_recall: 0.85
+  min_f1: 0.90
+  max_fpr: 0.02            # hipótesis FP <= 2 % de la documentación
+  max_alert_rate: 0.35     # capacidad de revisión humana
+
+targets_informative:       # hipótesis de la documentación; se reportan, no bloquean
+  fnr: 0.01
+
+serving:
+  latency_p95_ms: 250      # SLA objetivo medido por scripts/smoke_test.py

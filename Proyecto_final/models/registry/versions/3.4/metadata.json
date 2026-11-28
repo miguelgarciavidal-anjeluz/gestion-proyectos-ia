@@ -1,0 +1,82 @@
+{
+  "created_at": "2026-11-28T05:03:43+00:00",
+  "data_sha256": "8e68297b7dfa86290f38d84774e1ffc0a69d383afdb952ca4fb5bde8bb8df5bc",
+  "features": [
+    "INIT_BALANCE",
+    "TX_AMOUNT",
+    "CLIENT_INCOMES",
+    "HIST_AMOUNT",
+    "INCORPORATION"
+  ],
+  "gate": {
+    "checks": [
+      {
+        "metric": "precision",
+        "ok": true,
+        "rule": ">= 0.89",
+        "value": 0.9429
+      },
+      {
+        "metric": "recall",
+        "ok": true,
+        "rule": ">= 0.85",
+        "value": 0.9248
+      },
+      {
+        "metric": "f1",
+        "ok": true,
+        "rule": ">= 0.9",
+        "value": 0.9338
+      },
+      {
+        "metric": "fpr",
+        "ok": true,
+        "rule": "<= 0.02",
+        "value": 0.0113
+      },
+      {
+        "metric": "alert_rate",
+        "ok": true,
+        "rule": "<= 0.35",
+        "value": 0.1649
+      }
+    ],
+    "passed": true
+  },
+  "git_sha": "666b165",
+  "libs": {
+    "numpy": "2.5.3",
+    "pandas": "3.0.6",
+    "python": "3.14.7",
+    "scikit-learn": "1.9.1"
+  },
+  "metrics": {
+    "Accuracy": 0.9779411764705882,
+    "CV_ROC_AUC_MEAN": 0.9755013391710523,
+    "CV_ROC_AUC_STD": 0.0029450873436594176,
+    "F1": 0.9337650868413306,
+    "FNR": 0.07521865889212828,
+    "FPR": 0.011314083677077195,
+    "Model": "RandomForest",
+    "Precision": 0.9429250891795482,
+    "ROC_AUC": 0.9753390909356419,
+    "Recall": 0.9247813411078717,
+    "Specificity": 0.9886859163229228,
+    "alert_rate": 0.16490196078431374,
+    "fn": 129,
+    "fp": 96,
+    "intervalo_confianza": "(0.9025, 0.9202)",
+    "margin_error": 0.008871905477612657,
+    "n": 10200,
+    "standard_deviation": 0.007145174129593091,
+    "threshold": 0.43,
+    "threshold_fallback": false,
+    "tn": 8389,
+    "tp": 1586
+  },
+  "model_sha256": "c81d275d340551066dbc1760741d446049c3dc0d6955d25ed9f944fc0eae6149",
+  "params_sha256": "fc72a4e41cf973f3eac8315eecb4f42fdb6e79200bae6da37154595ec2336eb5",
+  "status": "approved",
+  "threshold": 0.43,
+  "version": "3.4"
+}

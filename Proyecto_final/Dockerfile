@@ -1,0 +1,20 @@
+# Imagen de servicio. Mismas versiones pinneadas (requirements.txt) con las que se entrenó el modelo.
+# En Mac M4 se construye nativa (arm64). Para AWS App Runner (x86_64) usa: make docker-build-amd64
+FROM python:3.13.16-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PYTHONPATH=/app/src MODEL_PATH=/app/models/current/model.pkl
+WORKDIR /app
+
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+COPY src/ src/
+# models/current/ lo produce el pipeline (etapa de promoción); no vive en Git.
+COPY models/current/ models/current/
+
+RUN useradd --system --uid 10001 app && chown -R app /app
+USER app
+
+EXPOSE 8000
+HEALTHCHECK --interval=15s --timeout=3s --start-period=15s CMD python -c "import urllib.request as u; u.urlopen('http://127.0.0.1:8000/health', timeout=2)"
+CMD ["uvicorn", "pld.api:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000"]

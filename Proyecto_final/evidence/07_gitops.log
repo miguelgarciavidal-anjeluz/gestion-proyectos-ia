@@ -1,0 +1,82 @@
+################ 07 GITOPS (nube simulada)
+
+--- 1) nube vacía: dry-run detecta drift (exit 2)
+{
+  "service": "pld-fraud-detector-staging",
+  "drift": [
+    "servicio inexistente (se creará)"
+  ],
+  "applied": false,
+  "in_sync": false
+}
+exit=2
+
+--- 2) el CD cambia el estado deseado en Git (bump a 3.1-666b165)
+bump OK: deploy/environments/staging/release.yaml -> tag=3.1-666b165 model=3.1
+exit=0
+diff --git a/deploy/environments/staging/release.yaml b/deploy/environments/staging/release.yaml
+index ad0b5d4..81e2e40 100644
+--- a/deploy/environments/staging/release.yaml
++++ b/deploy/environments/staging/release.yaml
+@@ -1 +0,0 @@
+-# ESTADO DESEADO de staging (GitOps). Cambiar este archivo = desplegar. Nadie despliega a mano.
+@@ -6 +5 @@ image:
+-  tag: "bootstrap"
++  tag: 3.1-666b165
+@@ -8 +7 @@ model:
+-  version: "0.0"
++  version: '3.1'
+
+--- 3) merge del PR => el reconciliador aplica
+{
+  "service": "pld-fraud-detector-staging",
+  "drift": [
+    "servicio inexistente (se creará)"
+  ],
+  "applied": true,
+  "in_sync": true
+}
+exit=0
+
+--- 4) segunda ejecución: idempotente (sin drift)
+{
+  "service": "pld-fraud-detector-staging",
+  "drift": [],
+  "applied": false,
+  "in_sync": true
+}
+exit=0
+
+--- 5) alguien cambia la imagen a mano (drift) -> exit 2
+{
+  "service": "pld-fraud-detector-staging",
+  "drift": [
+    "image: actual='evil/image:latest' deseado='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:3.1-666b165'"
+  ],
+  "applied": false,
+  "in_sync": false
+}
+exit=2
+
+--- 6) reconciliación periódica corrige (self-healing)
+{
+  "service": "pld-fraud-detector-staging",
+  "drift": [
+    "image: actual='evil/image:latest' deseado='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:3.1-666b165'"
+  ],
+  "applied": true,
+  "in_sync": true
+}
+exit=0
+
+--- 7) rollback = revertir release.yaml en Git
+{
+  "service": "pld-fraud-detector-staging",
+  "drift": [
+    "image: actual='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:3.1-666b165' deseado='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:bootstrap'",
+    "model_version: actual='3.1' deseado='0.0'"
+  ],
+  "applied": true,
+  "in_sync": true
+}
+exit=0

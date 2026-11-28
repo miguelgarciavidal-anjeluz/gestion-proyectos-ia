@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+tests
+docs
+evidence
+data
+legacy
+tools
+models/registry
+reports
+.sim
+__pycache__
+.DS_Store

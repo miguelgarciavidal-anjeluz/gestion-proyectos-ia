@@ -1,0 +1,9 @@
+666b165 2026-11-26 docs: README, cambios sobre archivos originales, decisiones técnicas, evidencias
+452d2f3 2026-11-26 feat: pipeline MLOps/GitOps basado en los scripts originales (RF v3, FastAPI, simuladores)
+
+SHA-256 de artefactos:
+  1991e249d23b6d13 .sim/ci/current/metadata.json
+  5566b350b28f2aa6 .sim/ci/current/model.pkl
+  4c2330d7c07eddf6 params.yaml
+  dfa79330d74562d2 Dockerfile
+  ff033bf148b02b4d requirements.txt

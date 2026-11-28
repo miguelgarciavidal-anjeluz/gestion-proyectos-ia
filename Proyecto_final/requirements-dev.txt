@@ -1,0 +1,6 @@
+-r requirements.txt
+pyyaml>=6.0
+requests>=2.32      # simuladores (tools/)
+httpx>=0.27         # TestClient de FastAPI
+pytest>=8.0
+ruff>=0.6
