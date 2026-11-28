@@ -1,15 +1,15 @@
 {
-  "elapsed_s": 1.9,
+  "elapsed_s": 11.9,
   "result": "gate_rejected",
   "stages": {
     "data_validation": {
       "errors": [],
       "ok": true,
       "stats": {
-        "duplicate_fraction": 0.0,
-        "fraud_rate": 0.1681,
+        "duplicate_fraction": 0.00312,
+        "fraud_rate": 0.2099,
         "max_null_fraction": 0.0,
-        "n_rows": 51000
+        "n_rows": 843233
       },
       "warnings": []
     },
@@ -19,68 +19,68 @@
           "metric": "precision",
           "ok": false,
           "rule": ">= 0.999",
-          "value": 0.9554
+          "value": 0.9792
         },
         {
           "metric": "recall",
           "ok": true,
           "rule": ">= 0.85",
-          "value": 0.9248
+          "value": 0.9754
         },
         {
           "metric": "f1",
           "ok": true,
           "rule": ">= 0.9",
-          "value": 0.9399
+          "value": 0.9773
         },
         {
           "metric": "fpr",
           "ok": true,
           "rule": "<= 0.02",
-          "value": 0.0087
+          "value": 0.0055
         },
         {
           "metric": "alert_rate",
           "ok": true,
           "rule": "<= 0.35",
-          "value": 0.1627
+          "value": 0.2091
         }
       ],
       "passed": false
     },
     "training": {
       "test": {
-        "Accuracy": 0.9800980392156863,
-        "CV_ROC_AUC_MEAN": 0.975326993767047,
-        "CV_ROC_AUC_STD": 0.0031725282221317114,
-        "F1": 0.9398518518518518,
-        "FNR": 0.07521865889212828,
-        "FPR": 0.00872127283441367,
+        "Accuracy": 0.9905008686783637,
+        "CV_ROC_AUC_MEAN": 0.9991687245480356,
+        "CV_ROC_AUC_STD": 0.00023302338632031675,
+        "F1": 0.9773261244940131,
+        "FNR": 0.02455149032349202,
+        "FPR": 0.00550085552186834,
         "Model": "RandomForest",
-        "Precision": 0.9554216867469879,
-        "ROC_AUC": 0.9730753121182811,
-        "Recall": 0.9247813411078717,
-        "Specificity": 0.9912787271655863,
-        "alert_rate": 0.1627450980392157,
-        "fn": 129,
-        "fp": 74,
-        "intervalo_confianza": "(0.9127, 0.9268)",
-        "margin_error": 0.00702662043111223,
-        "n": 10200,
-        "standard_deviation": 0.005659035327815893,
-        "threshold": 0.46,
+        "Precision": 0.9792109815933521,
+        "ROC_AUC": 0.999445078823976,
+        "Recall": 0.975448509676508,
+        "Specificity": 0.9944991444781317,
+        "alert_rate": 0.20906983225316786,
+        "fn": 869,
+        "fp": 733,
+        "intervalo_confianza": "(0.8923, 0.8994)",
+        "margin_error": 0.0035767256397577986,
+        "n": 168647,
+        "standard_deviation": 0.002880590598529086,
+        "threshold": 0.44,
         "threshold_fallback": false,
-        "tn": 8411,
-        "tp": 1586
+        "tn": 132519,
+        "tp": 34526
       },
-      "threshold": 0.46,
+      "threshold": 0.44,
       "validation": {
-        "best_f1": 0.9339875111507583,
-        "best_precision": 0.9526842584167425,
-        "n": 13600
+        "best_f1": 0.9771560683833199,
+        "best_precision": 0.9781519385111894,
+        "n": 224862
       }
     }
   },
-  "started_at": "2026-11-27T03:52:50+00:00",
+  "started_at": "2026-11-28T16:36:49+00:00",
   "version": "3.1"
 }

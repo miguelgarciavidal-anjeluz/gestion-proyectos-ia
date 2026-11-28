@@ -1,9 +1,80 @@
-666b165 2026-11-26 docs: README, cambios sobre archivos originales, decisiones técnicas, evidencias
-452d2f3 2026-11-26 feat: pipeline MLOps/GitOps basado en los scripts originales (RF v3, FastAPI, simuladores)
+d26d334 2026-11-22 Actividad 9: Correcciones de forma al Reporte_técnico.docx
+ee4f327 2026-11-21 Actividad 9: Completar la información
+9264bb7 2026-11-21 Actividad 9: Entrega del Reporte técnico.docx, Diagrama_Arquitectura.pptx y Anexo_Tecnico.xlsx
+eaadd3c 2026-11-17 Actividad 8: Agregar las evidencias faltantes en la estructura descrita
+1ec74dd 2026-11-15 Actividad 8: CCorrecciones al generar experimentos. Indicar las métricas finales a utilizar. Documentar
+a575264 2026-11-14 Actividad 8: Completar expérimentos y separar en Experimentos para cada caso. Completar el Readme
+989769f 2026-11-14 Actividad 8: Generar expermientos de monitoreo y recuperación automaticos
+08b58e6 2026-11-14 Actividad 8
+7226a65 2026-11-08 Entrenamiento con validates
+314197a 2026-11-03 Subir documentación del proyecto
+23bd378 2026-11-02 Ajustes a las notas incluyendo pruebas masivas
+c701bf3 2026-11-02 Incluir en el README.md la nota de los modelos generados y su tamaño.
+1adbfc1 2026-11-02 Actualización de validaciones tras la ejecución de las pruebas realizadas y los hallazgos encontrados.
+30663e3 2026-11-02 Ejecución de pruebas con los casos de la matriz de pruebas.
+fb171c6 2026-11-02 Creación de los modelos.
+42841b1 2026-11-01 Ajustes al modelo corrigiendo información para cruce y entrenamiento
+42c9d72 2026-11-01 Agregar programa de pruebas masivo
+e0a0c4f 2026-11-01 Documentación de pruebas de API
+7c6d60c 2026-11-01 Documentación de pruebas de API
+110cea6 2026-11-01 Documentación de pruebas de API
+de1f829 2026-11-01 Documentación de pruebas de API
+7417244 2026-11-01 Creación de archivo python para pruebas de API
+afc6494 2026-11-01 Creación de archivo python para pruebas de API
+c7d4ac6 2026-11-01 Creación de archivo python para la creación del modelo pkl y su documentación.
+7b189ad 2026-10-31 Add files via upload
+c31e80c 2026-10-31 Add files via upload
+6118eca 2026-10-31 Generación de modelos de ML pkl
+332254e 2026-10-30 Reducción de tamaño del Dataset para poder cargar a Github
+755cd51 2026-10-30 Reducción de tamaño del Dataset para poder cargar a Github
+ab76f53 2026-10-30 Reducción de tamaño del Dataset para poder cargar a Github
+16fd43c 2026-10-30 Reducción de tamaño del Dataset para poder cargar a Github
+835890c 2026-10-30 Actualizar Readme y requierements
+7fe299e 2026-10-30 Actualizar Readme
+1756c74 2026-10-30 Proyecto Dockerización de Model de ML de tipo Random Forest.
+2a1d490 2026-10-25 Reporte técnico y ajustes al Notebook para recolectar información estadística para el reporte.
+d2f1fd5 2026-10-25 Creación de nueva clase
+f79784e 2026-10-24 Actividad 6
+b07151a 2026-10-24 Actividad 6
+0fc3247 2026-10-18 Ejecución de experimentos y carga del CHANGELOG.md para datos Reporte técnico word
+5ec797f 2026-10-18 Ejecución de experimentos y carga del CHANGELOG.md
+8b47347 2026-10-18 Ejecución de experimentos y carga del CHANGELOG.md
+00ee00f 2026-10-18 Ejecución de experimentos y carga del CHANGELOG.md
+f88bdbe 2026-10-16 Agregar más detale al README
+2b288d8 2026-10-16 Agregar más detale al README
+90c687f 2026-10-16 Agregar componentes
+5e23a16 2026-10-16 Agregar componentes
+ee94529 2026-10-16 Agregar componentes
+d208b5f 2026-10-16 Agregar componentes
+e3afc2d 2026-10-16 Agregar componentes
+29d41cd 2026-10-16 Agregar componentes
+f395b95 2026-10-16 Agregar componentes
+d71b180 2026-10-16 Subir Dataset
+3793528 2026-10-12 Actividad 5
+5a24ab5 2026-10-12 Actividad 5
+de1f655 2026-10-11 Add files via upload
+86b0f50 2026-10-11 Add files via upload
+b38b0b7 2026-10-11 Add files via upload
+06891e9 2026-10-11 Add files via upload
+e699b79 2026-10-10 Add files via upload
+6d3df36 2026-10-10 Se creó con Colab
+d3551bd 2026-10-10 Agregar el imagenes con error y Benchmark de todos los modelos
+d9d4f9d 2026-10-10 Ejecución de tradeoff y decisión
+397c458 2026-10-09 Completar los textos
+cd2bdc8 2026-10-09 Agregar tradeoff
+0ad12a2 2026-10-09 Se creó con Colab
+e13b7cc 2026-10-09 Se creó con Colab
+8906bcb 2026-10-09 Agregar el imagenes con error y Benchmark de todos los modelos
+6525ca8 2026-10-09 Actualización
+5eac4ed 2026-10-09 Ejecución en Colab y validación de modelos seleccionados.
+1d2d954 2026-10-09 Primer versión
+b4aeaa1 2026-10-06 Fix typo in README.md
+06a04ad 2026-10-06 Fix typo in README.md repository description
+2bccf41 2026-10-06 Initial commit
 
 SHA-256 de artefactos:
-  1991e249d23b6d13 .sim/ci/current/metadata.json
-  5566b350b28f2aa6 .sim/ci/current/model.pkl
-  4c2330d7c07eddf6 params.yaml
+  022d056dc328895f .sim/ci/current/metadata.json
+  bcadc7f8c676df9c .sim/ci/current/model.pkl
+  7f4dcf4e8162b94d params.yaml
   dfa79330d74562d2 Dockerfile
   ff033bf148b02b4d requirements.txt

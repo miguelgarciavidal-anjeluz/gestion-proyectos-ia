@@ -1,7 +1,7 @@
 == ejecución CI | stages: {'staging': '3.1', 'production': None}
- v3.1 status=approved  git=666b165 umbral=0.5 precision=0.962 recall=0.920 fpr=0.007 sha256=5566b350b28f integridad=OK
+ v3.1 status=approved  git=d26d334 umbral=0.44 precision=0.985 recall=0.979 fpr=0.004 sha256=bcadc7f8c676 integridad=OK
 == ejecución con gate rechazado | stages: {'staging': None, 'production': None}
- v3.1 status=rejected  git=666b165 umbral=0.46 precision=0.955 recall=0.925 fpr=0.009 sha256=4ec86f939160 integridad=OK
+ v3.1 status=rejected  git=d26d334 umbral=0.44 precision=0.979 recall=0.975 fpr=0.006 sha256=c7e65aa16de9 integridad=OK
    checks que fallaron: ['precision']
 == Prueba de manipulación
 antes: verify = True

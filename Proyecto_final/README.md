@@ -1,7 +1,6 @@
 # Pipeline MLOps + GitOps — Detección de operaciones fraudulentas PLD v2
 
-Alumno: Miguel Ángel García Vidal · Construido sobre `randomForestModelAML.py`, `service.py`, `simular*.py` y `requirements.txt`
-(copias intactas en `legacy/`; cambios explicados en `docs/CAMBIOS_SOBRE_FASE2.md`).
+Alumno: Miguel Ángel García Vidal · Construido sobre `randomForestModelAML.py`, `service.py`, `simular*.py` y `requirements.txt`; cambios explicados en `docs/CAMBIOS_SOBRE_FASE2.md`).
 
 ```mermaid
 flowchart LR
@@ -41,6 +40,6 @@ Notas M4: la imagen se construye nativa `arm64`; para AWS App Runner (x86_64) us
 | Evidencias | `docs/EVIDENCIAS.md`, `evidence/` |
 
 ## Importante
-- Sin tu `resultados.csv` el pipeline usa datos **sintéticos** (`--synthetic`): las métricas de `evidence/` no son las de tu documento.
+- Sin un `resultados.csv` el pipeline usa datos **sintéticos** (`--synthetic`).
 - Los umbrales del quality gate (`params.yaml`) son una propuesta; deben aprobarse con Riesgos.
 - Reemplaza `111122223333` en `staging|production/release.yaml` y configura los secrets/variables de AWS para el flujo en la nube.

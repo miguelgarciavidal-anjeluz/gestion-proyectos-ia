@@ -65,7 +65,7 @@ test_threshold_is_applied_not_0_5 (test_service.ServiceTests.test_threshold_is_a
 Regresión: el service.py original usaba model.predict (0.5) e ignoraba el umbral entrenado. ... ok
 
 ----------------------------------------------------------------------
-Ran 40 tests in 2.498s
+Ran 40 tests in 2.460s
 
 OK
 exit=0

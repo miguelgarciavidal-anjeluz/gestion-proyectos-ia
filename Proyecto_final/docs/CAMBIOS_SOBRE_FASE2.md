@@ -18,7 +18,7 @@ y los nombres de campos (incluida `incorparation_days`).
 | 7 | Todo el código corría a nivel de módulo, sin `if __name__ == "__main__"`; rutas `../data`, `../models` | Código en paquete `pld`, ejecución por CLI; rutas en `params.yaml`. (En macOS el multiprocesamiento usa *spawn*: los scripts sin guard re-ejecutan el módulo) |
 | 8 | `target='diabetes_target'` y `models_list` por defecto son restos de una plantilla; `from sklearn.metrics import *` | Eliminados / imports explícitos |
 | 9 | `python-multipart` en requirements no se usa (la API no recibe formularios) | Se quitó; se explicita `joblib` (usado para guardar/cargar) |
-| 10 | El modelo entrenaba con **todas** las columnas del CSV salvo el target, pero la API sólo envía 5 | Se entrena con las 5 de `params.yaml`; si tu CSV trae más, el pipeline avisa (*warning*). **Confirma que el CSV real sólo tiene esas 5 + IS_FRAUD** |
+| 10 | El modelo entrenaba con **todas** las columnas del CSV salvo el target, pero la API sólo envía 5 | Se entrena con las 5 de `params.yaml`; si el CSV trae más, el pipeline avisa (*warning*). **Confirma que el CSV real sólo tiene esas 5 + IS_FRAUD** |
 | 11 | RF sin `n_jobs` (un solo núcleo) | `n_jobs=-1` (aprovecha el M4); con `random_state` fijo el resultado no cambia |
 
 ## Archivos

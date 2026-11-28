@@ -2,9 +2,9 @@ environment: local
 service_name: pld-fraud-detector-local
 image:
   repository: pld-fraud-detector
-  tag: 3.2-666b165
+  tag: 3.7-d26d334
 model:
-  version: '3.2'
+  version: '3.7'
 runtime:
   cpu: 1024
   memory: 2048

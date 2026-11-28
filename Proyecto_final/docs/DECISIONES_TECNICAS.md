@@ -2,9 +2,9 @@
 
 | # | Decisión | Alternativas | Justificación | Evidencia |
 |---|---|---|---|---|
-| 001 | **Reutilizar tus clases** (`ModelEvaluator`, `PLDEvaluatorModels`) dentro de un paquete con `params.yaml` y CLI | Reescribir el entrenamiento; notebooks | Se conserva el modelo y la regla de umbral que ya documentaste; el cambio de cualquier hiperparámetro es un diff revisable en PR | `docs/CAMBIOS_SOBRE_TUS_ARCHIVOS.md` |
+| 001 | **Reutilizar tus clases** (`ModelEvaluator`, `PLDEvaluatorModels`) dentro de un paquete con `params.yaml` y CLI | Reescribir el entrenamiento; notebooks | Se conserva el modelo y la regla de umbral que ya se documentó; el cambio de cualquier hiperparámetro es un diff revisable en PR | `docs/CAMBIOS_SOBRE_TUS_ARCHIVOS.md` |
 | 002 | **GitHub Actions** (CI) con OIDC hacia AWS | Jenkins, GitLab CI | El repo ya está en GitHub; sin servidor propio ni llaves de larga duración | `.github/workflows/` |
-| 003 | **Pruebas en 4 capas**: datos, modelo, servicio/contrato, GitOps; los 31 casos de `simuladorMasivo.py` son pruebas de contrato | Sólo pruebas unitarias | El riesgo está en datos y modelo; el contrato real de la API ya estaba descrito por tus simuladores | `01_tests.log`, `06_inference_contract.log` |
+| 003 | **Pruebas en 4 capas**: datos, modelo, servicio/contrato, GitOps; los 31 casos de `simuladorMasivo.py` son pruebas de contrato | Sólo pruebas unitarias | El riesgo está en datos y modelo; el contrato real de la API ya estaba descrito por los simuladores | `01_tests.log`, `06_inference_contract.log` |
 | 004 | **Validación de datos bloqueante** antes de entrenar (esquema, tipos, nulos, rangos, etiqueta, balance, duplicados, volumen) | Confiar en la limpieza manual del notebook | Un dato corrupto no llega a producir un modelo | `03_data_failure.log` |
 | 005 | **Versionado de datos con manifiesto SHA-256 en Git** (el CSV no entra al repo) | DVC + S3, Git LFS | Un dataset académico sin remoto; da trazabilidad dato→modelo sin infraestructura. Evolución: DVC | `data/data.manifest.json` |
 | 006 | **Registro de modelos propio**: versión inmutable `3.N`, SHA-256, git SHA, hash de params/datos, versiones de librerías, etapas staging→production | MLflow | Un modelo, sin servidor de tracking; cubre inmutabilidad, integridad y linaje; migrable a MLflow | `05_registry.log` |

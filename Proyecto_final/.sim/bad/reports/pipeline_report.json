@@ -7,13 +7,13 @@
       ],
       "ok": false,
       "stats": {
-        "duplicate_fraction": 0.0,
-        "fraud_rate": 0.1681,
+        "duplicate_fraction": 0.00312,
+        "fraud_rate": 0.2099,
         "max_null_fraction": 0.0,
-        "n_rows": 51000
+        "n_rows": 843233
       },
       "warnings": []
     }
   },
-  "started_at": "2026-11-27T03:52:49+00:00"
+  "started_at": "2026-11-28T16:36:48+00:00"
 }

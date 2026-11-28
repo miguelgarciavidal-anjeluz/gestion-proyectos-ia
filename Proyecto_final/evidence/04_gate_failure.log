@@ -1,17 +1,17 @@
 ################ 04 FALLO DEL GATE (precisión mínima 0.999) -> modelo 'rejected', sin promover, exit 20 esperado
-[03:52:50] [data    ] 51000 filas | validación OK | {'n_rows': 51000, 'max_null_fraction': 0.0, 'fraud_rate': 0.1681, 'duplicate_fraction': 0.0}
-[03:52:50] [data    ] manifiesto escrito (.sim/gate/m.json) sha256=8e68297b7dfa…
-Model: RandomForest Threshold: 0.46, Best f1 score: 0.9339875111507583, Best Precision: 0.9526842584167425
-[03:52:52] [train   ] RF n_estimators=40 train=27200 validación=13600 test=10200 umbral=0.46 (2s)
-[03:52:52] [train   ] test: Precision=0.9554 Recall=0.9248 F1=0.9399 FPR=0.0087 FNR=0.0752 ROC_AUC=0.9731 alert_rate=0.1627
-[03:52:52] [train   ] CV(5) ROC_AUC=0.9753±0.0032 | IC95% recall=(0.9127, 0.9268)
-[03:52:52] [gate    ] FAIL precision=0.9554 (regla >= 0.999)
-[03:52:52] [gate    ] PASS recall=0.9248 (regla >= 0.85)
-[03:52:52] [gate    ] PASS f1=0.9399 (regla >= 0.9)
-[03:52:52] [gate    ] PASS fpr=0.0087 (regla <= 0.02)
-[03:52:52] [gate    ] PASS alert_rate=0.1627 (regla <= 0.35)
-[03:52:52] [gate    ] informativo (no bloquea): FNR 0.0752 vs meta 0.01
-[03:52:52] [registry] modelo registrado v3.1 status=rejected sha256=4ec86f939160…
-[03:52:52] [promote ] GATE RECHAZADO: no se promueve ni se exporta. Pipeline en rojo.
+[16:36:49] [data    ] 843233 filas | validación OK | {'n_rows': 843233, 'max_null_fraction': 0.0, 'fraud_rate': 0.2099, 'duplicate_fraction': 0.00312}
+[16:36:49] [data    ] manifiesto escrito (.sim/gate/m.json) sha256=4c86a47ea263…
+Model: RandomForest Threshold: 0.44, Best f1 score: 0.9771560683833199, Best Precision: 0.9781519385111894
+[16:37:01] [train   ] RF n_estimators=40 max_depth=15 min_samples_leaf=5 train=449724 validación=224862 test=168647 umbral=0.44 (12s)
+[16:37:01] [train   ] test: Precision=0.9792 Recall=0.9754 F1=0.9773 FPR=0.0055 FNR=0.0246 ROC_AUC=0.9994 alert_rate=0.2091
+[16:37:01] [train   ] CV(5) ROC_AUC=0.9992±0.0002 | IC95% recall=(0.8923, 0.8994)
+[16:37:01] [gate    ] FAIL precision=0.9792 (regla >= 0.999)
+[16:37:01] [gate    ] PASS recall=0.9754 (regla >= 0.85)
+[16:37:01] [gate    ] PASS f1=0.9773 (regla >= 0.9)
+[16:37:01] [gate    ] PASS fpr=0.0055 (regla <= 0.02)
+[16:37:01] [gate    ] PASS alert_rate=0.2091 (regla <= 0.35)
+[16:37:01] [gate    ] informativo (no bloquea): FNR 0.0246 vs meta 0.01
+[16:37:01] [registry] modelo registrado v3.1 status=rejected sha256=c7e65aa16de9…
+[16:37:01] [promote ] GATE RECHAZADO: no se promueve ni se exporta. Pipeline en rojo.
 exit=20
 models/current creado: NO (esperado NO)

@@ -1,9 +1,9 @@
 ################ 03 FALLO DE DATOS (nulos + montos negativos) -> exit 10 esperado
-[03:52:48] [data    ] 51000 filas | validación FALLÓ | {'n_rows': 51000, 'max_null_fraction': 0.001}
-[03:52:48] [data    ] ERROR nulos: {'CLIENT_INCOMES': 51}
+[16:36:46] [data    ] 843233 filas | validación FALLÓ | {'n_rows': 843233, 'max_null_fraction': 6.048150392596115e-05}
+[16:36:46] [data    ] ERROR nulos: {'CLIENT_INCOMES': 51}
 exit=10
 versiones registradas: 0 (esperado 0)
 ################ 03b SÓLO montos negativos -> exit 10 esperado
-[03:52:49] [data    ] 51000 filas | validación FALLÓ | {'n_rows': 51000, 'max_null_fraction': 0.0, 'fraud_rate': 0.1681, 'duplicate_fraction': 0.0}
-[03:52:49] [data    ] ERROR rango: TX_AMOUNT tiene 31 valores < 0.0
+[16:36:48] [data    ] 843233 filas | validación FALLÓ | {'n_rows': 843233, 'max_null_fraction': 0.0, 'fraud_rate': 0.2099, 'duplicate_fraction': 0.00312}
+[16:36:48] [data    ] ERROR rango: TX_AMOUNT tiene 31 valores < 0.0
 exit=10

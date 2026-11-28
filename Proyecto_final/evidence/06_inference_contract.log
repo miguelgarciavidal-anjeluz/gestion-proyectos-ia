@@ -1,21 +1,21 @@
-modelo: 3.1 | umbral aplicado: 0.5 | git: 666b165
+modelo: 3.1 | umbral aplicado: 0.44 | git: d26d334
 
 Casos de simuladorMasivo.py (service-level):
   0 esperado=ok         obtenido=ok         fraud=False
   1 esperado=ok         obtenido=ok         fraud=True
-  2 esperado=ok         obtenido=ok         fraud=False
+  2 esperado=ok         obtenido=ok         fraud=True
   3 esperado=ok         obtenido=ok         fraud=False
   4 esperado=none       obtenido=none       fraud=None
   5 esperado=none       obtenido=none       fraud=None
-  6 esperado=ok         obtenido=ok         fraud=False
+  6 esperado=ok         obtenido=ok         fraud=True
   7 esperado=none       obtenido=none       fraud=None
-  8 esperado=ok         obtenido=ok         fraud=False
-  9 esperado=ok         obtenido=ok         fraud=False
+  8 esperado=ok         obtenido=ok         fraud=True
+  9 esperado=ok         obtenido=ok         fraud=True
  10 esperado=ok         obtenido=ok         fraud=True
- 11 esperado=ok         obtenido=ok         fraud=False
- 12 esperado=ok         obtenido=ok         fraud=False
- 13 esperado=ok         obtenido=ok         fraud=True
- 14 esperado=ok         obtenido=ok         fraud=False
+ 11 esperado=ok         obtenido=ok         fraud=True
+ 12 esperado=ok         obtenido=ok         fraud=True
+ 13 esperado=ok         obtenido=ok         fraud=False
+ 14 esperado=ok         obtenido=ok         fraud=True
  15 esperado=none       obtenido=none       fraud=None
  16 esperado=none       obtenido=none       fraud=None
  17 esperado=none       obtenido=none       fraud=None
@@ -34,7 +34,7 @@ Casos de simuladorMasivo.py (service-level):
  30 esperado=type_error obtenido=type_error fraud=TypeError
 fuera de contrato: 0/31
 
-API HTTP: {'mensaje': 'API de modelo funcionando'} {'model_version': '3.1', 'git_sha': '666b165', 'model_sha256': '5566b350b28f2aa678df02c3dcbe8d0d2333fd7aebe522908a0e5b44de1a8e10', 'threshold': 0.5}
+API HTTP: {'mensaje': 'API de modelo funcionando'} {'model_version': '3.1', 'git_sha': 'd26d334', 'model_sha256': 'bcadc7f8c676df9c1d723f40e7f3cab7812135c61984334c32bf1b769e8ddf7f', 'threshold': 0.44}
 POST /predict -> {'fraud': False}
 /Users/miguelgarciavidal/Documents/workspace/gestion/Proyecto_final/.venv/lib/python3.14/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
   from starlette.testclient import TestClient as TestClient  # noqa

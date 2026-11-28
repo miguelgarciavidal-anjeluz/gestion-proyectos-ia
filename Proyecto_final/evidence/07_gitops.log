@@ -11,18 +11,18 @@
 }
 exit=2
 
---- 2) el CD cambia el estado deseado en Git (bump a 3.1-666b165)
-bump OK: deploy/environments/staging/release.yaml -> tag=3.1-666b165 model=3.1
+--- 2) el CD cambia el estado deseado en Git (bump a 3.1-d26d334)
+bump OK: deploy/environments/staging/release.yaml -> tag=3.1-d26d334 model=3.1
 exit=0
-diff --git a/deploy/environments/staging/release.yaml b/deploy/environments/staging/release.yaml
-index ad0b5d4..81e2e40 100644
---- a/deploy/environments/staging/release.yaml
-+++ b/deploy/environments/staging/release.yaml
+diff --git a/Proyecto_final/deploy/environments/staging/release.yaml b/Proyecto_final/deploy/environments/staging/release.yaml
+index ad0b5d4..57183fb 100644
+--- a/Proyecto_final/deploy/environments/staging/release.yaml
++++ b/Proyecto_final/deploy/environments/staging/release.yaml
 @@ -1 +0,0 @@
 -# ESTADO DESEADO de staging (GitOps). Cambiar este archivo = desplegar. Nadie despliega a mano.
 @@ -6 +5 @@ image:
 -  tag: "bootstrap"
-+  tag: 3.1-666b165
++  tag: 3.1-d26d334
 @@ -8 +7 @@ model:
 -  version: "0.0"
 +  version: '3.1'
@@ -51,7 +51,7 @@ exit=0
 {
   "service": "pld-fraud-detector-staging",
   "drift": [
-    "image: actual='evil/image:latest' deseado='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:3.1-666b165'"
+    "image: actual='evil/image:latest' deseado='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:3.1-d26d334'"
   ],
   "applied": false,
   "in_sync": false
@@ -62,7 +62,7 @@ exit=2
 {
   "service": "pld-fraud-detector-staging",
   "drift": [
-    "image: actual='evil/image:latest' deseado='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:3.1-666b165'"
+    "image: actual='evil/image:latest' deseado='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:3.1-d26d334'"
   ],
   "applied": true,
   "in_sync": true
@@ -73,7 +73,7 @@ exit=0
 {
   "service": "pld-fraud-detector-staging",
   "drift": [
-    "image: actual='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:3.1-666b165' deseado='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:bootstrap'",
+    "image: actual='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:3.1-d26d334' deseado='111122223333.dkr.ecr.us-east-1.amazonaws.com/pld-fraud-detector:bootstrap'",
     "model_version: actual='3.1' deseado='0.0'"
   ],
   "applied": true,

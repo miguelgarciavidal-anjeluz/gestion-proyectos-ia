@@ -7,7 +7,7 @@ from pathlib import Path
 
 from fastapi import FastAPI
 
-from service import PredictionService, check_payload
+from .service import PredictionService, check_payload
 
 log = logging.getLogger("pld.api")
 

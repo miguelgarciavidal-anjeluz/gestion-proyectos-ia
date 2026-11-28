@@ -1,14 +1,14 @@
 {
   "file": "data/raw/resultados.csv",
-  "sha256": "8e68297b7dfa86290f38d84774e1ffc0a69d383afdb952ca4fb5bde8bb8df5bc",
+  "sha256": "4c86a47ea2639dfa7c9276135d0deeef79bc697c777aa96fd5a664770a5235d0",
   "validation": {
     "errors": [],
     "ok": true,
     "stats": {
-      "duplicate_fraction": 0.0,
-      "fraud_rate": 0.1681,
+      "duplicate_fraction": 0.00312,
+      "fraud_rate": 0.2099,
       "max_null_fraction": 0.0,
-      "n_rows": 51000
+      "n_rows": 843233
     },
     "warnings": []
   }
