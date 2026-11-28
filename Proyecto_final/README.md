@@ -28,6 +28,24 @@ make evidence                     # regenera evidence/ (incluye lo que aquí no 
 Notas: la imagen se construye nativa Apple M4 `arm64`; para AWS App Runner (x86_64) usa `make docker-build-amd64`
 (en CI ya se construye `linux/amd64`). Los scripts usan sólo `sh`/Python y `make` 3.81 (el de Xcode CLT).
 
+## Evidencia
+- make test
+  ![make test](evidence/console/make_test01.png)
+
+  ![make test2](evidence/console/make_test02.png)
+
+- make pipeline-real
+  ![make pipeline](evidence/console/make_pipeline.png)
+- make api
+  ![make api](evidence/console/make_api.png)
+- make simulate
+  ![make simulate](evidence/console/make_simulate.png)
+- make deploy-local
+  ![make deploy-local](evidence/console/make_deploy-local01.png)
+  ![make deploy-local](evidence/console/make_deploy-local02.png)
+  ![make deploy-local](evidence/console/make_deploy-local03.png)
+- make evidence
+![make deploy-local](evidence/console/make_evidence.png)
 ## Dónde está cada requisito
 
 | Requisito | Dónde |
