@@ -3,12 +3,12 @@
 Alumno: Miguel Ángel García Vidal · Construido sobre `randomForestModelAML.py`, `service.py`, `simular*.py` y `requirements.txt`; cambios explicados en `docs/CAMBIOS_SOBRE_FASE2.md`).
 
 ```mermaid
-flowchart LR
+flowchart TD
   A[git push / PR] --> B[CI: ruff + 40 pruebas<br/>código · datos · modelo · contrato 31 casos · GitOps]
   B --> C[Pipeline ML: validar datos → ModelEvaluator RF v3<br/>→ umbral → quality gate → registro versionado]
   C -->|gate rechaza| X[❌ exit 20 · modelo 'rejected']
   C -->|aprueba| D[Docker con el MISMO modelo · smoke test<br/>versión + contrato + latencia p95]
-  D --> E[Mac: deploy-local → contenedor local]
+  D --> E[Deploy-local → contenedor local]
   D --> F[AWS: ECR → PR a release.yaml → reconciliador → App Runner]
 ```
 
@@ -56,6 +56,14 @@ Notas: la imagen se construye nativa Apple M4 `arm64`; para AWS App Runner (x86_
 | Despliegue continuo / GitOps | `deploy/environments/{local,staging,production}/release.yaml` · `src/pld/gitops.py` · `gitops-reconcile.yml` · `scripts/deploy_local.py` |
 | Decisiones justificadas | `docs/DECISIONES_TECNICAS.md` |
 | Evidencias | `docs/EVIDENCIAS.md`, `evidence/` |
+
+## Reportes
+
+La documentación del proyecto se encuentra en `docs/reportes`. Esta documentación abarca:
+
+- [Documento Técnico de Operación](docs/Reportes/Documento_Técnico_Operación.docx).
+- [Portafolio Técnico Estratégico.](docs/Reportes/Portfolio_técnico_estratégico.pptx)
+- [Presentación a Stakeholders.](docs/Reportes/Portfolio_técnico_estratégico.mp4)
 
 ## Importante
 - Sin un `resultados.csv` el pipeline usa datos **sintéticos** (`--synthetic`).
